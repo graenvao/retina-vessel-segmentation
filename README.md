@@ -1,25 +1,92 @@
-# Retinal Vessel Segmentation (U-Net)
+# 🩸 Retinal Vessel Segmentation with U-Net
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://retina-vessel-segmentation-graenvao.streamlit.app/)
+![PyTorch](https://img.shields.io/badge/PyTorch-U--Net-EE4C2C?logo=pytorch&logoColor=white)
+![Dataset](https://img.shields.io/badge/Dataset-DRIVE-blue)
 
-A PyTorch U-Net trained on the DRIVE dataset segments blood vessels in retinal fundus images. The Streamlit app accepts TIFF and PNG uploads and displays the original image alongside the predicted vessels in red at 50% opacity.
+> **Can a neural network learn to see the blood vessels in your eye?**
+> This one can — and it does it in a few seconds.
 
-## Results
+A PyTorch U-Net trained on the **DRIVE** dataset to segment retinal blood vessels from fundus images. Upload a TIFF or PNG, hit **Segment Vessels**, and get the original image back with the predicted vessels painted in **red at 50% opacity**. No setup, no GPU, no drama.
+
+---
+
+## ✨ What it does
+
+- 🖼️ Accepts **TIFF** and **PNG** retinal fundus uploads
+- 🧠 Runs a trained **U-Net** (PyTorch) on the fly
+- 🎨 Overlays predicted vessels in **red @ 50% opacity** on the original
+- ⚡ Served through a lightweight **Streamlit** app
+
+---
+
+## 📊 Results
 
 | Metric | Value |
 | --- | ---: |
 | Best validation loss (BCE + soft Dice) | **0.65** |
-| Best checkpoint | Epoch 20 of 20 |
+| Best checkpoint | **Epoch 20 / 20** |
 
 ![Grayscale DRIVE test image with predicted retinal vessels overlaid in red](assets/vessel_overlay.png)
 
-*Example prediction on DRIVE test image `01_test.tif`. The validation loss was measured on the held-out validation split.*
+*Prediction on DRIVE test image `01_test.tif`. Validation loss was measured on the held-out validation split.*
 
-## Run locally
+> ⚠️ **Honest note:** a validation loss of 0.65 (BCE + soft Dice) is a solid baseline, not a state-of-the-art result. Think of this as a clean, reproducible starting point — not a clinical tool.
+
+---
+
+## 🧠 How it works
+
+1. **Input** — a retinal fundus image (TIFF/PNG) is loaded and preprocessed.
+2. **Encoder** — the U-Net downsamples the image, extracting increasingly abstract features.
+3. **Decoder** — upsamples back to full resolution, using skip connections to recover fine vessel detail.
+4. **Output** — a per-pixel vessel probability map, thresholded and blended onto the original as a red overlay.
+
+Loss = **BCE + soft Dice**, which balances pixel-wise accuracy with overlap quality — important because vessels cover only a small fraction of each image.
+
+---
+
+## 🚀 Run locally
 
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app loads the trained weights from `output/unet_best.pth`. Upload a retinal image and select **Segment Vessels** to generate the overlay.
+The app loads trained weights from `output/unet_best.pth`.
+
+1. Open the Streamlit URL printed in your terminal.
+2. Upload a retinal image.
+3. Click **Segment Vessels**.
+4. Compare the original and the red overlay side by side.
+
+---
+
+## 📁 Project structure
+
+```
+.
+├── app.py                  # Streamlit app
+├── requirements.txt
+├── output/
+│   └── unet_best.pth       # trained weights
+├── assets/
+│   └── vessel_overlay.png  # example prediction
+└── README.md
+```
+
+---
+
+## 📌 Notes & limitations
+
+- Trained **only on DRIVE** — performance may drop on other cameras, populations, or lighting conditions.
+- Not validated for clinical use. **Do not use for diagnosis.**
+- Single-model, single-dataset baseline — great for learning, not for deployment in a hospital.
+
+---
+
+## 🙏 Credits
+
+- Dataset: [DRIVE](https://drive.grand-challenge.org/) (Digital Retinal Images for Vessel Extraction)
+- Architecture: [U-Net](https://arxiv.org/abs/1505.04597) — Ronneberger et al., 2015
+- Framework: [PyTorch](https://pytorch.org/) + [Streamlit](https://streamlit.io/)

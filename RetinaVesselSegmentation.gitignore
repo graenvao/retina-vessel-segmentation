@@ -1,0 +1,8 @@
+# Ignore dataset and cache
+data/
+__pycache__/
+*.pyc
+
+# Ignore temporary outputs (but keep the .pth model and overlay image)
+output/labels.npy
+.ipynb_checkpoints/

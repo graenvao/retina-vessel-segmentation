@@ -3,7 +3,9 @@ from __future__ import annotations
 import math
 from collections.abc import Sequence
 
-def _flat(x): return [v for row in x for v in row] if x and isinstance(x[0], (list, tuple)) else list(x)
+def _flat(x):
+    if hasattr(x, "ravel"): return x.ravel().tolist()
+    return [v for row in x for v in row] if x and isinstance(x[0], (list, tuple)) else list(x)
 
 def confusion(scores, truth, fov, threshold=0.5):
     if not 0.0 <= threshold <= 1.0: raise ValueError("threshold must be in [0, 1]")
@@ -65,7 +67,8 @@ def threshold_sweep(cases, thresholds: Sequence[float]):
     """cases: iterable of (scores, truth, fov). Selection metric: macro Dice."""
     cases=list(cases); rows=[]
     for th in thresholds:
-        agg=aggregate([image_metrics(s,t,f,th) for s,t,f in cases])
+        agg=aggregate([{**metrics_from_counts(*confusion(s,t,f,th)),
+                        "roc_auc":None,"average_precision":None} for s,t,f in cases])
         rows.append({"threshold":th,**agg})
     best=max(rows,key=lambda r:(r["macro"]["dice"] is not None,r["macro"]["dice"] or -1))
     return rows,best

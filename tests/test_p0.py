@@ -11,6 +11,11 @@ def test_fov_excludes_outside():
     assert (m["tp"],m["fp"],m["fn"],m["tn"])==(1,1,0,1)
     assert m["dice"]==pytest.approx(2/3)
 
+def test_numpy_array_inputs():
+    np=pytest.importorskip("numpy")
+    m=image_metrics(np.array([[.9,.1]]),np.array([[1,0]]),np.array([[1,1]]),.5)
+    assert m["dice"]==1.0 and m["roc_auc"]==1.0
+
 def test_auc_ap_ties():
     s=[.5,.5,.5,.5]; t=[1,0,1,0]; f=[1]*4
     assert roc_auc(s,t,f)==0.5

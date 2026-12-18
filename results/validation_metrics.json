@@ -1,0 +1,977 @@
+{
+  "split": "validation",
+  "validation_ids": [
+    "23",
+    "35",
+    "39",
+    "36"
+  ],
+  "n": 4,
+  "protocol": "FOV-masked, native resolution, continuous scores resized bilinearly then thresholded. Validation images were used for checkpoint selection; development metrics, not untouched test.",
+  "checkpoint_sha256": "7d1b3cfc60df61dbec64d9405701f24f1b67d5f06639effd166e435a485bdf04",
+  "threshold_0_5": {
+    "without_tta": {
+      "split": "validation",
+      "n": 4,
+      "threshold": 0.5,
+      "tta": false,
+      "per_image": [
+        {
+          "id": "23",
+          "tp": 11390,
+          "fp": 1350,
+          "fn": 10324,
+          "tn": 205123,
+          "dice": 0.6611714169617461,
+          "iou": 0.49384321886923344,
+          "sensitivity": 0.5245463756102055,
+          "specificity": 0.9934616148358381,
+          "precision": 0.8940345368916798,
+          "roc_auc": 0.945580914710411,
+          "average_precision": 0.7925234024746375
+        },
+        {
+          "id": "35",
+          "tp": 19512,
+          "fp": 5132,
+          "fn": 9100,
+          "tn": 193902,
+          "dice": 0.7327625056331681,
+          "iou": 0.5782361308677099,
+          "sensitivity": 0.6819516286872641,
+          "specificity": 0.9742154606750606,
+          "precision": 0.7917545852945951,
+          "roc_auc": 0.9487382521685711,
+          "average_precision": 0.8180164357123211
+        },
+        {
+          "id": "39",
+          "tp": 14922,
+          "fp": 3278,
+          "fn": 13426,
+          "tn": 195834,
+          "dice": 0.6411446249033256,
+          "iou": 0.4718269778030734,
+          "sensitivity": 0.5263863411880909,
+          "specificity": 0.9835369038531078,
+          "precision": 0.8198901098901099,
+          "roc_auc": 0.940031799429909,
+          "average_precision": 0.7687487970000816
+        },
+        {
+          "id": "36",
+          "tp": 21879,
+          "fp": 4792,
+          "fn": 14005,
+          "tn": 186541,
+          "dice": 0.6995124290624251,
+          "iou": 0.5378847477628086,
+          "sensitivity": 0.6097146360494928,
+          "specificity": 0.9749546601997564,
+          "precision": 0.8203291965055678,
+          "roc_auc": 0.9332121793280207,
+          "average_precision": 0.8056336770161571
+        }
+      ],
+      "aggregate": {
+        "macro": {
+          "dice": 0.6836477441401663,
+          "iou": 0.5204477688257063,
+          "sensitivity": 0.5856497453837634,
+          "specificity": 0.9815421598909407,
+          "precision": 0.8315021071454881,
+          "roc_auc": 0.941890786409228,
+          "average_precision": 0.7962305780507993
+        },
+        "pooled": {
+          "tp": 67703,
+          "fp": 14552,
+          "fn": 46855,
+          "tn": 781400,
+          "dice": 0.6879931711827979,
+          "iou": 0.5243823096584308,
+          "sensitivity": 0.5909932086803191,
+          "specificity": 0.9817174905019398,
+          "precision": 0.8230867424472676
+        }
+      },
+      "note": "FOV-masked, native resolution, continuous scores resized bilinearly then thresholded. Validation images were used for checkpoint selection; not an untouched test estimate.",
+      "threshold_sweep_validation_only": [
+        {
+          "threshold": 0.1,
+          "macro": {
+            "dice": 0.6331967982322442,
+            "iou": 0.46402207688895847,
+            "sensitivity": 0.8505436745847543,
+            "specificity": 0.8816362135536686,
+            "precision": 0.5058806771545707,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 97406,
+            "fp": 94060,
+            "fn": 17152,
+            "tn": 701892,
+            "dice": 0.636590594201762,
+            "iou": 0.46691081306502796,
+            "sensitivity": 0.8502767157247857,
+            "specificity": 0.8818270448469254,
+            "precision": 0.5087378437947208
+          }
+        },
+        {
+          "threshold": 0.15,
+          "macro": {
+            "dice": 0.6994299328809869,
+            "iou": 0.5378445079887282,
+            "sensitivity": 0.7780758753794772,
+            "specificity": 0.9358226789751087,
+            "precision": 0.6364431166105178,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 89207,
+            "fp": 50859,
+            "fn": 25351,
+            "tn": 745093,
+            "dice": 0.7006959281136107,
+            "iou": 0.5392855631525175,
+            "sensitivity": 0.7787059829955132,
+            "specificity": 0.9361029308299998,
+            "precision": 0.6368926077706224
+          }
+        },
+        {
+          "threshold": 0.2,
+          "macro": {
+            "dice": 0.7155980805695901,
+            "iou": 0.5572459098623512,
+            "sensitivity": 0.7375261241023624,
+            "specificity": 0.9524665466824598,
+            "precision": 0.6974423463472743,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 84666,
+            "fp": 37571,
+            "fn": 29892,
+            "tn": 758381,
+            "dice": 0.7150995586900061,
+            "iou": 0.5565408304793957,
+            "sensitivity": 0.7390666736500288,
+            "specificity": 0.9527974048686353,
+            "precision": 0.6926380719422106
+          }
+        },
+        {
+          "threshold": 0.25,
+          "macro": {
+            "dice": 0.7172290555908962,
+            "iou": 0.5593374509861139,
+            "sensitivity": 0.7065442361019207,
+            "specificity": 0.9609428215753983,
+            "precision": 0.7323715537711675,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 81205,
+            "fp": 30837,
+            "fn": 33353,
+            "tn": 765115,
+            "dice": 0.7167255075022065,
+            "iou": 0.5585130162660339,
+            "sensitivity": 0.7088549031931424,
+            "specificity": 0.961257714033007,
+            "precision": 0.7247728530372539
+          }
+        },
+        {
+          "threshold": 0.3,
+          "macro": {
+            "dice": 0.7138431762626951,
+            "iou": 0.5553051513637212,
+            "sensitivity": 0.6793751918134971,
+            "specificity": 0.9667933288329497,
+            "precision": 0.7573873287122471,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 78185,
+            "fp": 26205,
+            "fn": 36373,
+            "tn": 769747,
+            "dice": 0.7141878436889124,
+            "iou": 0.5554371532291866,
+            "sensitivity": 0.6824927111157667,
+            "specificity": 0.9670771604317848,
+            "precision": 0.7489702078743175
+          }
+        },
+        {
+          "threshold": 0.35,
+          "macro": {
+            "dice": 0.7087450146217209,
+            "iou": 0.5492717351877148,
+            "sensitivity": 0.6546996042379787,
+            "specificity": 0.9714965420456728,
+            "precision": 0.7790946817365471,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 75428,
+            "fp": 22486,
+            "fn": 39130,
+            "tn": 773466,
+            "dice": 0.7100041417222034,
+            "iou": 0.5503925746475584,
+            "sensitivity": 0.6584262993418181,
+            "specificity": 0.9717495527368485,
+            "precision": 0.7703494903690994
+          }
+        },
+        {
+          "threshold": 0.4,
+          "macro": {
+            "dice": 0.7024148913028645,
+            "iou": 0.5418952851609444,
+            "sensitivity": 0.632094185189521,
+            "specificity": 0.9753252836887147,
+            "precision": 0.7979987976566958,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 72901,
+            "fp": 19461,
+            "fn": 41657,
+            "tn": 776491,
+            "dice": 0.7046298086216896,
+            "iou": 0.5439601847499235,
+            "sensitivity": 0.636367604183034,
+            "specificity": 0.9755500331678292,
+            "precision": 0.7892964639137308
+          }
+        },
+        {
+          "threshold": 0.45,
+          "macro": {
+            "dice": 0.6940261543819707,
+            "iou": 0.5322390172980027,
+            "sensitivity": 0.6090681462582616,
+            "specificity": 0.9786562723625024,
+            "precision": 0.8154112910894908,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 70321,
+            "fp": 16830,
+            "fn": 44237,
+            "tn": 779122,
+            "dice": 0.6972519818153875,
+            "iou": 0.5352163059031266,
+            "sensitivity": 0.6138462612824944,
+            "specificity": 0.978855508874907,
+            "precision": 0.8068868974538445
+          }
+        },
+        {
+          "threshold": 0.5,
+          "macro": {
+            "dice": 0.6836477441401663,
+            "iou": 0.5204477688257063,
+            "sensitivity": 0.5856497453837634,
+            "specificity": 0.9815421598909407,
+            "precision": 0.8315021071454881,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 67703,
+            "fp": 14552,
+            "fn": 46855,
+            "tn": 781400,
+            "dice": 0.6879931711827979,
+            "iou": 0.5243823096584308,
+            "sensitivity": 0.5909932086803191,
+            "specificity": 0.9817174905019398,
+            "precision": 0.8230867424472676
+          }
+        },
+        {
+          "threshold": 0.55,
+          "macro": {
+            "dice": 0.6715813121894627,
+            "iou": 0.5069734427840208,
+            "sensitivity": 0.5615832869713138,
+            "specificity": 0.9841889703583364,
+            "precision": 0.8472408342264135,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 65017,
+            "fp": 12463,
+            "fn": 49541,
+            "tn": 783489,
+            "dice": 0.6771264020662577,
+            "iou": 0.51186024358177,
+            "sensitivity": 0.5675465702962691,
+            "specificity": 0.9843420206243593,
+            "precision": 0.8391455859576665
+          }
+        },
+        {
+          "threshold": 0.6,
+          "macro": {
+            "dice": 0.6568255753448557,
+            "iou": 0.4908472090941708,
+            "sensitivity": 0.5361897437474928,
+            "specificity": 0.9864803209939403,
+            "precision": 0.8618644866891703,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 62177,
+            "fp": 10652,
+            "fn": 52381,
+            "tn": 785300,
+            "dice": 0.663621275755522,
+            "iou": 0.49658174267231053,
+            "sensitivity": 0.5427556347003265,
+            "specificity": 0.9866172834542787,
+            "precision": 0.8537395817600132
+          }
+        },
+        {
+          "threshold": 0.65,
+          "macro": {
+            "dice": 0.6404254520766979,
+            "iou": 0.4732863637040811,
+            "sensitivity": 0.5099257632803174,
+            "specificity": 0.9887171369966155,
+            "precision": 0.8773895945996888,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 59232,
+            "fp": 8887,
+            "fn": 55326,
+            "tn": 787065,
+            "dice": 0.6484888628562983,
+            "iou": 0.47982502328972415,
+            "sensitivity": 0.5170481328235479,
+            "specificity": 0.9888347538545038,
+            "precision": 0.8695371335457068
+          }
+        },
+        {
+          "threshold": 0.7,
+          "macro": {
+            "dice": 0.6210571428730232,
+            "iou": 0.4530741394363359,
+            "sensitivity": 0.48184083887232326,
+            "specificity": 0.9907907401644462,
+            "precision": 0.8933274900173318,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 56066,
+            "fp": 7250,
+            "fn": 58492,
+            "tn": 788702,
+            "dice": 0.6304012952989194,
+            "iou": 0.46028175489294626,
+            "sensitivity": 0.4894114771556766,
+            "specificity": 0.9908914105373189,
+            "precision": 0.8854949775728094
+          }
+        },
+        {
+          "threshold": 0.75,
+          "macro": {
+            "dice": 0.5946482730404845,
+            "iou": 0.42631342708718,
+            "sensitivity": 0.44782514401502077,
+            "specificity": 0.9927375158200094,
+            "precision": 0.9088539007381146,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 52214,
+            "fp": 5715,
+            "fn": 62344,
+            "tn": 790237,
+            "dice": 0.6054253364021637,
+            "iou": 0.4341290231390254,
+            "sensitivity": 0.4557865884530107,
+            "specificity": 0.9928199187890727,
+            "precision": 0.9013447496072778
+          }
+        },
+        {
+          "threshold": 0.8,
+          "macro": {
+            "dice": 0.5605728918375158,
+            "iou": 0.3932159932936295,
+            "sensitivity": 0.4080838225665835,
+            "specificity": 0.9946207964473218,
+            "precision": 0.9255362430942887,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 47693,
+            "fp": 4231,
+            "fn": 66865,
+            "tn": 791721,
+            "dice": 0.5729508295191071,
+            "iou": 0.40149340427143926,
+            "sensitivity": 0.4163218631610189,
+            "specificity": 0.994684352825296,
+            "precision": 0.9185155226870041
+          }
+        },
+        {
+          "threshold": 0.85,
+          "macro": {
+            "dice": 0.5123921178951758,
+            "iou": 0.34882436957249024,
+            "sensitivity": 0.3577597844814759,
+            "specificity": 0.9964374128581168,
+            "precision": 0.9439846260546491,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 41946,
+            "fp": 2801,
+            "fn": 72612,
+            "tn": 793151,
+            "dice": 0.5266124729292866,
+            "iou": 0.35741613340263634,
+            "sensitivity": 0.3661551353899335,
+            "specificity": 0.9964809435744869,
+            "precision": 0.9374036248240105
+          }
+        },
+        {
+          "threshold": 0.9,
+          "macro": {
+            "dice": 0.4425710589364205,
+            "iou": 0.2889522002859302,
+            "sensitivity": 0.29302173166425155,
+            "specificity": 0.9980999085778843,
+            "precision": 0.9630725054361827,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 34526,
+            "fp": 1494,
+            "fn": 80032,
+            "tn": 794458,
+            "dice": 0.4585796065826349,
+            "iou": 0.29750456691827804,
+            "sensitivity": 0.30138445154419596,
+            "specificity": 0.998123002392104,
+            "precision": 0.9585230427540256
+          }
+        }
+      ],
+      "best_validation_threshold": 0.25
+    },
+    "with_flip_tta": {
+      "split": "validation",
+      "n": 4,
+      "threshold": 0.5,
+      "tta": true,
+      "per_image": [
+        {
+          "id": "23",
+          "tp": 11399,
+          "fp": 988,
+          "fn": 10315,
+          "tn": 205485,
+          "dice": 0.6685434444737691,
+          "iou": 0.5021143511584882,
+          "sensitivity": 0.5249608547480888,
+          "specificity": 0.9952148707094874,
+          "precision": 0.9202389602002099,
+          "roc_auc": 0.9508263013590741,
+          "average_precision": 0.8073898917633657
+        },
+        {
+          "id": "35",
+          "tp": 20156,
+          "fp": 4267,
+          "fn": 8456,
+          "tn": 194767,
+          "dice": 0.7601018195531253,
+          "iou": 0.6130356762675264,
+          "sensitivity": 0.7044596672724731,
+          "specificity": 0.9785614518122532,
+          "precision": 0.8252876387012242,
+          "roc_auc": 0.9545847446065376,
+          "average_precision": 0.8445654824274964
+        },
+        {
+          "id": "39",
+          "tp": 15525,
+          "fp": 2463,
+          "fn": 12823,
+          "tn": 196649,
+          "dice": 0.670105317679558,
+          "iou": 0.5038784849566713,
+          "sensitivity": 0.5476576830816989,
+          "specificity": 0.9876300775442967,
+          "precision": 0.8630753835890593,
+          "roc_auc": 0.9482035717278097,
+          "average_precision": 0.8009691810693514
+        },
+        {
+          "id": "36",
+          "tp": 22663,
+          "fp": 4033,
+          "fn": 13221,
+          "tn": 187300,
+          "dice": 0.7242889101949505,
+          "iou": 0.567753087656888,
+          "sensitivity": 0.6315628135101995,
+          "specificity": 0.9789215660654461,
+          "precision": 0.8489286784537009,
+          "roc_auc": 0.9398832834551549,
+          "average_precision": 0.827726583387575
+        }
+      ],
+      "aggregate": {
+        "macro": {
+          "dice": 0.7057598729753507,
+          "iou": 0.5466954000098935,
+          "sensitivity": 0.6021602546531151,
+          "specificity": 0.9850819915328708,
+          "precision": 0.8643826652360486,
+          "roc_auc": 0.9483744752871441,
+          "average_precision": 0.8201627846619471
+        },
+        "pooled": {
+          "tp": 69743,
+          "fp": 11751,
+          "fn": 44815,
+          "tn": 784201,
+          "dice": 0.7114745067635118,
+          "iou": 0.5521617620280423,
+          "sensitivity": 0.6088007821365596,
+          "specificity": 0.9852365469274529,
+          "precision": 0.8558053353621126
+        }
+      },
+      "note": "FOV-masked, native resolution, continuous scores resized bilinearly then thresholded. Validation images were used for checkpoint selection; not an untouched test estimate.",
+      "threshold_sweep_validation_only": [
+        {
+          "threshold": 0.1,
+          "macro": {
+            "dice": 0.6229589971429076,
+            "iou": 0.453113054125284,
+            "sensitivity": 0.864818705985378,
+            "specificity": 0.8707646104539227,
+            "precision": 0.48808131543722405,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 99058,
+            "fp": 102679,
+            "fn": 15500,
+            "tn": 693273,
+            "dice": 0.6263646279580771,
+            "iou": 0.45599046202994886,
+            "sensitivity": 0.8646973585432707,
+            "specificity": 0.8709985024222566,
+            "precision": 0.49102544401869763
+          }
+        },
+        {
+          "threshold": 0.15,
+          "macro": {
+            "dice": 0.6926834753813724,
+            "iou": 0.5299645448190194,
+            "sensitivity": 0.7990465702318298,
+            "specificity": 0.9272517813511428,
+            "precision": 0.6123096196954549,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 91581,
+            "fp": 57678,
+            "fn": 22977,
+            "tn": 738274,
+            "dice": 0.6942767145407612,
+            "iou": 0.5317181077126734,
+            "sensitivity": 0.7994291101450793,
+            "specificity": 0.9275358313064105,
+            "precision": 0.6135710409422548
+          }
+        },
+        {
+          "threshold": 0.2,
+          "macro": {
+            "dice": 0.7185584254397991,
+            "iou": 0.5608437871693706,
+            "sensitivity": 0.7617027624469874,
+            "specificity": 0.947239648447967,
+            "precision": 0.6823407063565983,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 87389,
+            "fp": 41697,
+            "fn": 27169,
+            "tn": 754255,
+            "dice": 0.7173499039582342,
+            "iou": 0.5592717033054942,
+            "sensitivity": 0.7628362925330401,
+            "specificity": 0.9476136751964943,
+            "precision": 0.6769827866693522
+          }
+        },
+        {
+          "threshold": 0.25,
+          "macro": {
+            "dice": 0.7265588552110177,
+            "iou": 0.5707071139899764,
+            "sensitivity": 0.7314553406416744,
+            "specificity": 0.9581117532565147,
+            "precision": 0.7257004261470206,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 84042,
+            "fp": 33069,
+            "fn": 30516,
+            "tn": 762883,
+            "dice": 0.725535138495008,
+            "iou": 0.5692861062000854,
+            "sensitivity": 0.7336196511810611,
+            "specificity": 0.9584535248356685,
+            "precision": 0.7176268668186592
+          }
+        },
+        {
+          "threshold": 0.3,
+          "macro": {
+            "dice": 0.728420727112893,
+            "iou": 0.573047154484724,
+            "sensitivity": 0.705156970547599,
+            "specificity": 0.9656851377221136,
+            "precision": 0.7583901348858483,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 81112,
+            "fp": 27077,
+            "fn": 33446,
+            "tn": 768875,
+            "dice": 0.7282881475395853,
+            "iou": 0.5726833056800932,
+            "sensitivity": 0.7080430873444019,
+            "specificity": 0.9659816169819285,
+            "precision": 0.7497250182550906
+          }
+        },
+        {
+          "threshold": 0.35,
+          "macro": {
+            "dice": 0.7276770774437223,
+            "iou": 0.572251493701646,
+            "sensitivity": 0.6804323642572867,
+            "specificity": 0.9718960537492671,
+            "precision": 0.7884171873581958,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 78384,
+            "fp": 22167,
+            "fn": 36174,
+            "tn": 773785,
+            "dice": 0.7287840118265624,
+            "iou": 0.5732967635765223,
+            "sensitivity": 0.6842298224480176,
+            "specificity": 0.9721503306732064,
+            "precision": 0.7795447086553092
+          }
+        },
+        {
+          "threshold": 0.4,
+          "macro": {
+            "dice": 0.72393832719742,
+            "iou": 0.5678724336867693,
+            "sensitivity": 0.6555553369526792,
+            "specificity": 0.9770942736197448,
+            "precision": 0.8161855041954964,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 75640,
+            "fp": 18059,
+            "fn": 38918,
+            "tn": 777893,
+            "dice": 0.7264101566814081,
+            "iou": 0.5703642821056124,
+            "sensitivity": 0.6602768903088392,
+            "specificity": 0.9773114459163367,
+            "precision": 0.8072658192723509
+          }
+        },
+        {
+          "threshold": 0.45,
+          "macro": {
+            "dice": 0.7166968547638974,
+            "iou": 0.5593802390780496,
+            "sensitivity": 0.6297705109875543,
+            "specificity": 0.981404734047759,
+            "precision": 0.8412699256685645,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 72803,
+            "fp": 14654,
+            "fn": 41755,
+            "tn": 781298,
+            "dice": 0.7207682597826894,
+            "iou": 0.5634383803361916,
+            "sensitivity": 0.6355121423209205,
+            "specificity": 0.9815893420708787,
+            "precision": 0.8324433721714671
+          }
+        },
+        {
+          "threshold": 0.5,
+          "macro": {
+            "dice": 0.7057598729753507,
+            "iou": 0.5466954000098935,
+            "sensitivity": 0.6021602546531151,
+            "specificity": 0.9850819915328708,
+            "precision": 0.8643826652360486,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 69743,
+            "fp": 11751,
+            "fn": 44815,
+            "tn": 784201,
+            "dice": 0.7114745067635118,
+            "iou": 0.5521617620280423,
+            "sensitivity": 0.6088007821365596,
+            "specificity": 0.9852365469274529,
+            "precision": 0.8558053353621126
+          }
+        },
+        {
+          "threshold": 0.55,
+          "macro": {
+            "dice": 0.692466538690867,
+            "iou": 0.5315822918534228,
+            "sensitivity": 0.5738038676578878,
+            "specificity": 0.9883898841401296,
+            "precision": 0.8874507681923834,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 66570,
+            "fp": 9141,
+            "fn": 47988,
+            "tn": 786811,
+            "dice": 0.6997461488734371,
+            "iou": 0.5381611815778624,
+            "sensitivity": 0.581103022049966,
+            "specificity": 0.9885156391340182,
+            "precision": 0.8792645718587788
+          }
+        },
+        {
+          "threshold": 0.6,
+          "macro": {
+            "dice": 0.6747305371826887,
+            "iou": 0.5118341961221743,
+            "sensitivity": 0.5431970161368368,
+            "specificity": 0.9911226480167827,
+            "precision": 0.9077363849473342,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 63163,
+            "fp": 6987,
+            "fn": 51395,
+            "tn": 788965,
+            "dice": 0.6839227320960651,
+            "iou": 0.5196676128182978,
+            "sensitivity": 0.5513626285375094,
+            "specificity": 0.9912218324723099,
+            "precision": 0.9003991446899501
+          }
+        },
+        {
+          "threshold": 0.65,
+          "macro": {
+            "dice": 0.6528453048867708,
+            "iou": 0.48804728934955777,
+            "sensitivity": 0.5103289780493386,
+            "specificity": 0.9934453652451967,
+            "precision": 0.9263757614314166,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 59462,
+            "fp": 5158,
+            "fn": 55096,
+            "tn": 790794,
+            "dice": 0.6637198763241023,
+            "iou": 0.4966921714724849,
+            "sensitivity": 0.5190558494387123,
+            "specificity": 0.99351970973124,
+            "precision": 0.9201795109873104
+          }
+        },
+        {
+          "threshold": 0.7,
+          "macro": {
+            "dice": 0.6246884059496925,
+            "iou": 0.4582955167193031,
+            "sensitivity": 0.47317897242933776,
+            "specificity": 0.9953759711050534,
+            "precision": 0.94352825422847,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 55256,
+            "fp": 3637,
+            "fn": 59302,
+            "tn": 792315,
+            "dice": 0.6371367129621622,
+            "iou": 0.4674986251533483,
+            "sensitivity": 0.48234082298922815,
+            "specificity": 0.9954306289826522,
+            "precision": 0.9382439339140475
+          }
+        },
+        {
+          "threshold": 0.75,
+          "macro": {
+            "dice": 0.5881655986437812,
+            "iou": 0.42132986026164115,
+            "sensitivity": 0.43064423979896166,
+            "specificity": 0.9968930378899822,
+            "precision": 0.9580945529153607,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 50430,
+            "fp": 2443,
+            "fn": 64128,
+            "tn": 793509,
+            "dice": 0.6023974054983844,
+            "iou": 0.43102195707728996,
+            "sensitivity": 0.4402136908814749,
+            "specificity": 0.9969307194403683,
+            "precision": 0.9537949425983016
+          }
+        },
+        {
+          "threshold": 0.8,
+          "macro": {
+            "dice": 0.5427944928700587,
+            "iou": 0.377711027213815,
+            "sensitivity": 0.38294053161377534,
+            "specificity": 0.9981000403590644,
+            "precision": 0.9713495705745848,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 44982,
+            "fp": 1494,
+            "fn": 69576,
+            "tn": 794458,
+            "dice": 0.5586646298297254,
+            "iou": 0.38760210939923484,
+            "sensitivity": 0.3926569947101032,
+            "specificity": 0.998123002392104,
+            "precision": 0.9678543764523625
+          }
+        },
+        {
+          "threshold": 0.85,
+          "macro": {
+            "dice": 0.48251980138509143,
+            "iou": 0.3237044117017298,
+            "sensitivity": 0.3260759660086453,
+            "specificity": 0.9990170174178807,
+            "precision": 0.9829086523783946,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 38494,
+            "fp": 772,
+            "fn": 76064,
+            "tn": 795180,
+            "dice": 0.5004940711462451,
+            "iou": 0.3337726523887974,
+            "sensitivity": 0.33602192775711864,
+            "specificity": 0.9990300922668703,
+            "precision": 0.9803392247746142
+          }
+        },
+        {
+          "threshold": 0.9,
+          "macro": {
+            "dice": 0.40206242484552585,
+            "iou": 0.25701732397905774,
+            "sensitivity": 0.25774891558049345,
+            "specificity": 0.9996363767258887,
+            "precision": 0.992007917856931,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "pooled": {
+            "tp": 30587,
+            "fp": 286,
+            "fn": 83971,
+            "tn": 795666,
+            "dice": 0.4206393409933233,
+            "iou": 0.26633520253561355,
+            "sensitivity": 0.26700012220883745,
+            "specificity": 0.9996406818501619,
+            "precision": 0.9907362420237749
+          }
+        }
+      ],
+      "best_validation_threshold": 0.3
+    }
+  },
+  "tta_delta_macro_dice_at_0_5": 0.02211212883518443
+}

@@ -33,7 +33,7 @@
 
 *在 DRIVE 测试图像 `01_test.tif` 上的预测结果。验证损失在留出的验证集上测得。*
 
-> ⚠️ **如实说明：** 0.65 是在 4 张留出的 DRIVE 训练图像上的验证*损失*（BCE + soft Dice），这些图像同时用于选择检查点（第 20/20 epoch）。它不是 Dice、准确率或测试性能。DRIVE 测试集上的分割性能**尚未**确立：本仓库不含测试标注，也不声称任何 Dice/IoU/AUC。运行 `python -m scripts.evaluate --sweep` 可得到 FOV 掩码、原生分辨率的验证指标；阈值扫描仅用于验证。确切划分 ID 与种子见 `results/split_manifest.json`；检查点来源/校验和见 `results/checkpoint_manifest.json`。这不是临床工具。
+> ⚠️ **如实说明：** 0.65 是在 4 张留出的 DRIVE 训练图像上的验证*损失*（BCE + soft Dice），这些图像同时用于选择检查点（第 20/20 epoch）。它不是 Dice、准确率或测试性能。在同样的 4 张检查点选择验证图像上，阈值 0.5 时 FOV 掩码、原生分辨率 macro Dice 为 **0.6836**（IoU 0.5204、灵敏度 0.5856、特异度 0.9815、精确率 0.8315、ROC-AUC 0.9419、AP 0.7962）；翻转 TTA 将 macro Dice 提升至 **0.7058**（+0.0221）。最佳验证阈值为无 TTA 时 0.25 / 有 TTA 时 0.30。这些是检查点选择划分上的开发指标，不是未触碰的测试性能；DRIVE 测试性能**尚未**确立。见 `results/validation_metrics.md`。运行 `python -m scripts.evaluate --sweep` 可得到 FOV 掩码、原生分辨率的验证指标；阈值扫描仅用于验证。确切划分 ID 与种子见 `results/split_manifest.json`；检查点来源/校验和见 `results/checkpoint_manifest.json`。这不是临床工具。
 
 ---
 

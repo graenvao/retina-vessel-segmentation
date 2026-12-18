@@ -1,0 +1,6 @@
+{
+  "seed": 42,
+  "method": "torch.randperm(20) after torch.manual_seed(42); first 4 indices = validation; IDs are sorted DRIVE training IDs 21-40",
+  "validation_ids": ["23", "35", "39", "36"],
+  "train_ids": ["22", "31", "21", "25", "27", "32", "29", "38", "24", "28", "34", "33", "40", "26", "37", "30"]
+}

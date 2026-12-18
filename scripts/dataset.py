@@ -10,7 +10,7 @@ from torchvision.transforms import InterpolationMode, v2
 
 
 class DRIVEDataset(Dataset):
-    """Return pairs of float32 tensors shaped (1, 512, 512)."""
+    """Return (image, vessel mask, FOV mask), each (1, 512, 512) float32."""
 
     def __init__(self, root: str | Path | None = None, *, augment: bool = True):
         drive_root = (
@@ -27,13 +27,18 @@ class DRIVEDataset(Dataset):
             if not directory.is_dir():
                 raise FileNotFoundError(f"DRIVE directory not found: {directory}")
 
+        fov_dirs = [training_root / "mask", mask_dir / "mask"]
         self.samples = []
         for image_path in sorted(image_dir.glob("*_training.tif")):
             image_id = image_path.stem.removesuffix("_training")
             mask_path = mask_dir / f"{image_id}_manual1.gif"
+            fov_path = next((d / f"{image_id}_training_mask.gif" for d in fov_dirs
+                             if (d / f"{image_id}_training_mask.gif").is_file()), None)
             if not mask_path.is_file():
                 raise FileNotFoundError(f"Missing vessel annotation for {image_path.name}: {mask_path}")
-            self.samples.append((image_path, mask_path))
+            if fov_path is None:
+                raise FileNotFoundError(f"Missing FOV mask for {image_path.name} in {fov_dirs}")
+            self.samples.append((image_path, mask_path, fov_path))
         if not self.samples:
             raise FileNotFoundError(f"No DRIVE *_training.tif images found in {image_dir}")
 
@@ -50,24 +55,27 @@ class DRIVEDataset(Dataset):
     def __len__(self) -> int:
         return len(self.samples)
 
-    def __getitem__(self, index: int) -> tuple[torch.Tensor, torch.Tensor]:
-        image_path, mask_path = self.samples[index]
+    def __getitem__(self, index: int) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        image_path, mask_path, fov_path = self.samples[index]
         with Image.open(image_path) as source:
             image = self.to_image(source.convert("L"))
         with Image.open(mask_path) as source:
             mask = tv_tensors.Mask(self.to_image(source.convert("L")))
+        with Image.open(fov_path) as source:
+            fov = tv_tensors.Mask(self.to_image(source.convert("L")))
 
         # Pairwise v2 transforms share random parameters and use nearest-neighbor for masks.
-        image, mask = self.transform(image, mask)
-        return self.to_float(image).as_subclass(torch.Tensor), (mask > 0).float()
+        image, mask, fov = self.transform(image, mask, fov)
+        return (self.to_float(image).as_subclass(torch.Tensor),
+                (mask > 0).float(), (fov > 0).float())
 
 
 def smoke_test() -> None:
     dataset = DRIVEDataset()
     batch_size = min(2, len(dataset))
-    images, masks = next(iter(DataLoader(dataset, batch_size=batch_size)))
+    images, masks, fovs = next(iter(DataLoader(dataset, batch_size=batch_size)))
 
-    assert images.shape == masks.shape == (batch_size, 1, 512, 512)
+    assert images.shape == masks.shape == fovs.shape == (batch_size, 1, 512, 512)
     assert images.dtype == masks.dtype == torch.float32
     assert torch.all((images >= 0) & (images <= 1))
     assert torch.equal(torch.unique(masks), torch.tensor([0.0, 1.0]))

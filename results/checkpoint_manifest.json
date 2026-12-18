@@ -1,0 +1,14 @@
+{
+  "checkpoint": "output/unet_best.pth",
+  "storage": "Git LFS",
+  "sha256": "7d1b3cfc60df61dbec64d9405701f24f1b67d5f06639effd166e435a485bdf04",
+  "bytes": 124232686,
+  "best_epoch": 20,
+  "epochs": 20,
+  "best_validation_loss_reported": 0.65,
+  "seed": 42,
+  "split": "results/split_manifest.json",
+  "threshold_default": 0.5,
+  "selection": "lowest validation loss (BCE + soft Dice, unmasked in the original run)",
+  "note": "SHA-256/bytes are from the Git LFS pointer in this clone. Future training runs rewrite this manifest with the measured digest and FOV-masked loss."
+}

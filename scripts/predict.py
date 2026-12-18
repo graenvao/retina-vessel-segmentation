@@ -20,18 +20,32 @@ def load_model(checkpoint: Path, device: torch.device) -> UNet:
     return model.eval()
 
 
-def predict_mask(retina: Image.Image, model: UNet, device: torch.device) -> Image.Image:
-    preprocess = v2.Compose([
-        v2.ToImage(),
-        v2.Resize((512, 512), antialias=True),
-        v2.ToDtype(torch.float32, scale=True),
-    ])
+def predict_probability(retina, model, device, *, tta=False):
+    """Continuous vessel scores at native resolution (bilinear resize, no threshold)."""
+    preprocess = v2.Compose([v2.ToImage(), v2.Resize((512, 512), antialias=True),
+                             v2.ToDtype(torch.float32, scale=True)])
     image = preprocess(retina.convert("L")).unsqueeze(0).to(device)
+    flips = [(False, False), (True, False), (False, True), (True, True)] if tta else [(False, False)]
+    total = None
     with torch.inference_mode():
-        vessel_pixels = model(image)[0, 0].ge(0.5).cpu()
+        for fh, fv in flips:
+            x = torch.flip(image, dims=[3]) if fh else image
+            x = torch.flip(x, dims=[2]) if fv else x
+            y = model(x)
+            y = torch.flip(y, dims=[3]) if fh else y
+            y = torch.flip(y, dims=[2]) if fv else y
+            total = y if total is None else total + y
+    prob = (total / len(flips))[0, 0].cpu()
+    prob = torch.nn.functional.interpolate(
+        prob[None, None], size=(retina.height, retina.width),
+        mode="bilinear", align_corners=False)[0, 0]
+    return prob.clamp(0, 1).numpy()
 
-    mask = Image.fromarray((vessel_pixels.to(torch.uint8) * 255).numpy())
-    return mask.resize(retina.size, resample=Image.Resampling.NEAREST)
+def predict_mask(retina, model, device, *, threshold=0.5, tta=False):
+    if not 0.0 <= threshold <= 1.0:
+        raise ValueError("threshold must be in [0, 1]")
+    prob = predict_probability(retina, model, device, tta=tta)
+    return Image.fromarray(((prob >= threshold) * 255).astype("uint8"))
 
 
 def make_overlay(retina: Image.Image, mask: Image.Image) -> Image.Image:

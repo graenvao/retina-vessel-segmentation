@@ -33,7 +33,7 @@ A PyTorch U-Net trained on the **DRIVE** dataset to segment retinal blood vessel
 
 *Prediction on DRIVE test image `01_test.tif`. Validation loss was measured on the held-out validation split.*
 
-> ⚠️ **Honest note:** a validation loss of 0.65 (BCE + soft Dice) is a solid baseline, not a state-of-the-art result. Think of this as a clean, reproducible starting point — not a clinical tool.
+> ⚠️ **Honest note:** 0.65 is a validation *loss* (BCE + soft Dice) on 4 held-out DRIVE training images that were also used to select the checkpoint (epoch 20/20). It is not Dice, accuracy, or test performance. Segmentation performance on the DRIVE test set has **not** been established: this repo contains no test annotations, and no Dice/IoU/AUC claim is made. Run `python -m scripts.evaluate --sweep` for FOV-masked, native-resolution validation metrics (Dice/IoU/sensitivity/specificity/precision/AUC/AP, per-image macro + pooled); the threshold sweep is validation-only. Exact split IDs and seed: `results/split_manifest.json`; checkpoint provenance/checksum: `results/checkpoint_manifest.json`. Not a clinical tool.
 
 ---
 

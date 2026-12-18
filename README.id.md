@@ -33,7 +33,7 @@ Sebuah U-Net berbasis PyTorch yang dilatih pada dataset **DRIVE** untuk mensegme
 
 *Prediksi pada citra uji DRIVE `01_test.tif`. Loss validasi diukur pada split validasi yang disisihkan.*
 
-> ⚠️ **Catatan jujur:** loss validasi sebesar 0.65 (BCE + soft Dice) adalah baseline yang solid, bukan hasil tercanggih. Anggap ini sebagai titik awal yang bersih dan dapat direproduksi — bukan alat klinis.
+> ⚠️ **Catatan jujur:** 0.65 adalah *loss* validasi (BCE + soft Dice) pada 4 citra training DRIVE yang disisihkan dan juga dipakai memilih checkpoint (epoch 20/20). Ini bukan Dice, akurasi, atau performa test. Performa segmentasi pada test set DRIVE **belum** terbukti: repo ini tidak berisi anotasi test, dan tidak ada klaim Dice/IoU/AUC. Jalankan `python -m scripts.evaluate --sweep` untuk metrik validasi FOV-masked resolusi asli; sweep threshold hanya untuk validasi. ID split dan seed: `results/split_manifest.json`; provenance/checksum checkpoint: `results/checkpoint_manifest.json`. Bukan alat klinis.
 
 ---
 

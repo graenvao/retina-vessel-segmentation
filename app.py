@@ -8,6 +8,7 @@ import torch
 from PIL import Image
 
 from scripts.predict import load_model, make_overlay, predict_mask
+from scripts.upload import validate_upload
 
 
 TITLE = "Retinal Vessel Segmentation (U-Net)"
@@ -48,6 +49,8 @@ def main() -> None:
     with st.container(key="intro"):
         st.title(TITLE)
         st.write("Upload a retinal fundus image to see the vessels predicted by the trained U-Net.")
+        st.warning("Educational demo only, not for diagnosis. Do not upload identifiable medical images: "
+                   "files are processed in this session, but you should treat any upload as leaving your device.")
 
     if not CHECKPOINT.is_file():
         st.error("Model weights are missing. Add `output/unet_best.pth` to the project to enable segmentation.")
@@ -55,7 +58,7 @@ def main() -> None:
 
     with st.container(border=True):
         upload = st.file_uploader(
-            "Retinal image", type=["tif", "png"], on_change=clear_result
+            "Retinal image (TIFF/PNG, max 15 MB)", type=["tif", "tiff", "png"], on_change=clear_result
         )
         segment = st.button("Segment Vessels", type="primary", disabled=upload is None)
 
@@ -63,11 +66,11 @@ def main() -> None:
         clear_result()
         try:
             with Image.open(upload) as source:
-                if source.format not in {"TIFF", "PNG"}:
-                    st.error("Choose a TIFF (.tif) or PNG image.")
-                    return
+                validate_upload(upload.size, source)
                 original = source.convert("RGB")
-        except (OSError, ValueError, Image.DecompressionBombError):
+        except ValueError as exc:
+            st.error(str(exc)); return
+        except (OSError, Image.DecompressionBombError):
             st.error("This image could not be opened. Try another TIFF (.tif) or PNG file.")
             return
 

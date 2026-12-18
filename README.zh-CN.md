@@ -33,7 +33,7 @@
 
 *在 DRIVE 测试图像 `01_test.tif` 上的预测结果。验证损失在留出的验证集上测得。*
 
-> ⚠️ **如实说明：** 验证损失 0.65（BCE + soft Dice）是一个不错的基线结果，但并非最先进水平。请把它看作一个干净、可复现的起点——而不是临床工具。
+> ⚠️ **如实说明：** 0.65 是在 4 张留出的 DRIVE 训练图像上的验证*损失*（BCE + soft Dice），这些图像同时用于选择检查点（第 20/20 epoch）。它不是 Dice、准确率或测试性能。DRIVE 测试集上的分割性能**尚未**确立：本仓库不含测试标注，也不声称任何 Dice/IoU/AUC。运行 `python -m scripts.evaluate --sweep` 可得到 FOV 掩码、原生分辨率的验证指标；阈值扫描仅用于验证。确切划分 ID 与种子见 `results/split_manifest.json`；检查点来源/校验和见 `results/checkpoint_manifest.json`。这不是临床工具。
 
 ---
 

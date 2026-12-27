@@ -36,9 +36,13 @@ def main():
     ap.add_argument("--checkpoint",default=str(ROOT/"output"/"unet_best.pth"))
     ap.add_argument("--tta",action="store_true",help="flip test-time augmentation")
     ap.add_argument("--sweep",action="store_true",help="validation-only threshold sweep")
+    ap.add_argument("--output-dir", type=Path, default=ROOT/"results"/"reproduced",
+                    help="write regenerated metrics here; bundled historical report remains unchanged")
     args=ap.parse_args()
     ckpt=Path(args.checkpoint)
-    if ckpt.read_bytes()[:40].startswith(b"version https://git-lfs"):
+    with ckpt.open("rb") as handle:
+        header = handle.read(40)
+    if header.startswith(b"version https://git-lfs"):
         raise SystemExit("Checkpoint is a Git LFS pointer, not weights. Run `git lfs pull` first.")
     device=torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model=load_model(ckpt,device)
@@ -60,8 +64,8 @@ def main():
                                   [round(0.1+0.05*k,2) for k in range(17)])
         result["threshold_sweep_validation_only"]=rows
         result["best_validation_threshold"]=best["threshold"]
-    out=ROOT/"results"; out.mkdir(exist_ok=True)
-    (out/"validation_metrics.json").write_text(json.dumps(result,indent=2)+"\n")
+    out=args.output_dir; out.mkdir(parents=True, exist_ok=True)
+    (out/("validation_metrics_tta.json" if args.tta else "validation_metrics_single.json")).write_text(json.dumps(result,indent=2)+"\n")
     agg=result["aggregate"]
     lines=["# Validation metrics (FOV-masked, native resolution)","",
       f"n={len(raw)} validation images (checkpoint-selection split, not untouched test). Threshold 0.5, TTA={args.tta}.","",
@@ -71,7 +75,7 @@ def main():
     lines += [f"| roc_auc | {agg['macro']['roc_auc']:.4f} | n/a |",
               f"| average_precision | {agg['macro']['average_precision']:.4f} | n/a |",""]
     if args.sweep: lines.append(f"Best validation threshold by macro Dice: {result['best_validation_threshold']}")
-    (out/"validation_metrics.md").write_text("\n".join(lines)+"\n")
+    (out/("validation_metrics_tta.md" if args.tta else "validation_metrics_single.md")).write_text("\n".join(lines)+"\n")
     print(json.dumps(result["aggregate"],indent=2))
 
 if __name__=="__main__": main()

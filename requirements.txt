@@ -4,3 +4,4 @@ torch>=2.5
 torchvision>=0.20
 Pillow
 matplotlib
+numpy
